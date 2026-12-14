@@ -1,13 +1,11 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Manrope } from 'next/font/google'
+import { SiteProviders } from '@/components/site-providers'
 import './globals.css'
-
-const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope', display: 'swap' })
 
 export const metadata: Metadata = {
   title: 'RichLife Academy | Life Innovative Future Education',
-  description: 'RichLife Academy encourages confidence, personal development, communication, and purposeful learning.',
+  description: 'RichLife Academy Pvt. Ltd. Life Training Workshop with Kumar Metange — a new direction in life and a fresh start towards success.',
   generator: 'RichLife Academy',
   icons: {
     icon: '/image.png',
@@ -22,9 +20,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${manrope.variable} bg-background`}>
+    <html lang="en" data-scroll-behavior="smooth" className="bg-background">
       <body className="font-sans antialiased">
-        {children}
+        <SiteProviders>
+          {children}
+        </SiteProviders>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

@@ -1,43 +1,167 @@
+'use client'
+
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { Photo } from '@/components/atmawell-home'
-
-const programs = [
-  { id: 'confidence-courage', title: 'Confidence & Courage', description: 'Build self-confidence, courage, and patience to meet challenges with a positive attitude.', detail: 'The brochure encourages people to look beyond setbacks, keep learning, and work steadily towards their goals.' },
-  { id: 'personality-communication', title: 'Personality & Communication', description: 'Develop your personality and strengthen communication in everyday life.', detail: 'RichLife Academy describes communication, social respect, and a well-ordered approach to life as important parts of growth.' },
-  { id: 'recognize-strengths', title: 'Recognize Your Strengths', description: 'Recognize your abilities and use them as a foundation for personal development.', detail: 'The training message invites people to understand their potential and turn personal effort into purposeful action.' },
-  { id: 'independence', title: 'Intellectual & Financial Independence', description: 'Keep learning and work towards greater intellectual and financial independence.', detail: 'The brochure presents learning, confidence, and responsibility as part of building a more self-directed future.' },
-]
-
-const books = ['Business Guide', 'Badal do Zindagi', 'Business Coach', 'Dhurandar', 'Desha Cha Saarthi Vidyarthi', 'Mi Bhartiya']
+import { AcademyForms, DownloadsSection } from '@/components/academy-forms'
+import { ADDRESS, ADDRESS_MAP, AUDIENCES, EMAIL, PHONES, TOPICS, WEBSITE } from '@/lib/contact'
+import { useLanguage } from '@/lib/i18n'
 
 export function AboutPageContent() {
-  return <div className="secondary-page">
-    <section className="inner-hero about-hero">
-      <div className="inner-hero-copy"><span className="eyebrow font-mono">About RichLife Academy</span><h1 className="font-serif">Develop yourself. Discover your potential.</h1><p>RichLife Academy Pvt. Ltd. presents training as a way to become more responsible, confident, and purposeful.</p><Link className="button button-primary" href="/program">Explore training areas <ArrowUpRight size={16} /></Link></div>
-      <div className="inner-hero-image founder-image"><Photo src="/richlife-kumar.png" alt="Kumar Metange, founder of RichLife Academy" /></div>
-    </section>
-    <section className="inner-section about-story"><div><span className="eyebrow font-mono">The RichLife philosophy</span><h2 className="font-serif">Logic, psychology, and principle.</h2></div><div className="story-copy"><p>The brochure describes these three ideas as a triangular theory of RichLife Academy. Its message connects success with a positive attitude, personal effort, and a willingness to learn.</p><p>RichLife encourages people to look beyond setbacks, recognize their own abilities, and keep working towards meaningful goals.</p><div className="book-list"><strong>Selected books and creative work</strong><ul>{books.map((book) => <li key={book}>{book}</li>)}</ul></div></div></section>
-    <section className="inner-section founder-section"><div className="profile-card-image"><Photo src="/richlife-kumar.png" alt="Kumar Metange in a blue suit" /></div><div className="profile-copy"><span className="eyebrow font-mono">Founder · Motivational Trainer &amp; Life Coach</span><h2 className="font-serif">Kumar Metange</h2><p>Kumar Metange is presented in the brochure as an author, lyricist, motivational trainer, mentor, counsellor, and social activist. His work focuses on motivating people, helping them recognize their abilities, and encouraging personal development.</p><Link className="text-link" href="/contact">Connect with RichLife <ArrowUpRight size={15} /></Link></div></section>
-    <section className="inner-section ceo-section"><div className="profile-copy"><span className="eyebrow font-mono">CEO · Coach · Entrepreneur</span><h2 className="font-serif">Brushad Metange</h2><p>Brushad is a passionate football coach, entrepreneur, and professional model. He founded TFC Football Academy, where he has two years of experience coaching and developing young football talent. He also has two years of modelling experience and has been recognized as a Rubaru Mr India 2026 finalist.</p><p>His varied experience has helped him develop communication, leadership, teamwork, and interpersonal skills. He believes in continuous learning, personal growth, and exploring new opportunities.</p><blockquote>“Great Money Comes With Great Responsibilities.”</blockquote></div><div className="profile-card-image"><Photo src="/richlife-brushad.png" alt="Brushad Metange, CEO of RichLife Academy" /></div></section>
-    <section className="inner-cta"><span className="eyebrow font-mono">Make room for change</span><h2 className="font-serif">A brighter future starts within.</h2><p>Build useful habits, keep learning, and work towards your future.</p><Link className="button button-primary" href="/contact">Let&apos;s connect <ArrowUpRight size={16} /></Link></section>
-  </div>
+  return (
+    <div className="secondary-page">
+      <section className="inner-hero about-hero">
+        <div className="inner-hero-copy">
+          <span className="eyebrow font-mono">RichLife Academy Pvt. Ltd.</span>
+          <h1 className="font-serif">A new direction in life. A fresh start towards success.</h1>
+          <p>Compassion and equality are at the heart of the RichLife Academy mission. Our Life Training Workshop is built on three values: love, compassion and equality.</p>
+          <Link className="button button-primary" href="/program">Explore the workshop <ArrowUpRight size={16} /></Link>
+        </div>
+        <div className="inner-hero-image founder-image">
+          <Photo src="/richlife-kumar.png" alt="Kumar Metange, founder of RichLife Academy" priority />
+        </div>
+      </section>
+
+      <section className="inner-section about-story">
+        <div>
+          <span className="eyebrow font-mono">Our mission</span>
+          <h2 className="font-serif">Renewed hope and a clear path to success.</h2>
+        </div>
+        <div className="story-copy">
+          <p>To help you find renewed hope and a clear path to success. Life training can help you see your life in a new light.</p>
+          <p>Where there is genuine friendship, there is room for love and equality. Putting these values into practice can change your life.</p>
+          <div className="book-list">
+            <strong>Workshop themes</strong>
+            <ul>{TOPICS.map((topic) => <li key={topic.title}>{topic.title}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="inner-section founder-section">
+        <div className="profile-card-image"><Photo src="/richlife-kumar.png" alt="Kumar Metange in a blue suit" /></div>
+        <div className="profile-copy">
+          <span className="eyebrow font-mono">Founder and Director · Motivational Speaker and Life Coach</span>
+          <h2 className="font-serif">Kumar Metange</h2>
+          <p>In the Life Training Workshop, Kumar Metange helps you discover the immense potential within you and find a renewed sense of purpose. Recognising what your mind can do opens the door to growth in every area of life.</p>
+          <p>Reflection helps you distinguish right from wrong. Even when circumstances are beyond your control, you can learn to manage your thoughts and respond to the unexpected.</p>
+          <Link className="text-link" href="/contact">Connect with RichLife <ArrowUpRight size={15} /></Link>
+        </div>
+      </section>
+
+      <section className="inner-section ceo-section">
+        <div className="profile-copy">
+          <span className="eyebrow font-mono">CEO · Coach · Entrepreneur</span>
+          <h2 className="font-serif">Brushad Metange</h2>
+          <p>Brushad is a passionate football coach, entrepreneur, and professional model. He founded TFC Football Academy and has been recognized as a Rubaru Mr India 2026 finalist.</p>
+          <p>His varied experience has helped him develop communication, leadership, teamwork, and interpersonal skills.</p>
+          <blockquote>“Great Money Comes With Great Responsibilities.”</blockquote>
+        </div>
+        <div className="profile-card-image"><Photo src="/richlife-brushad.png" alt="Brushad Metange, CEO of RichLife Academy" /></div>
+      </section>
+
+      <section className="inner-cta">
+        <span className="eyebrow font-mono">Life Training Workshop</span>
+        <h2 className="font-serif">A happier, more fulfilling and successful life.</h2>
+        <p>Take what you learn in this workshop and use it to build the life you want.</p>
+        <Link className="button button-primary" href="/contact">Let&apos;s connect <ArrowUpRight size={16} /></Link>
+      </section>
+    </div>
+  )
 }
 
 export function ProgramPageContent() {
-  return <div className="secondary-page">
-    <section className="inner-page-heading"><span className="eyebrow font-mono">Training focus</span><h1 className="font-serif">Make room for change.</h1><p>Explore the personal development themes described by RichLife Academy, from self-confidence and communication to intellectual and financial independence.</p></section>
-    <section className="inner-section program-listing"><div className="program-detail-grid">{programs.map((program) => <article id={program.id} className="program-detail-card" key={program.id}><div className="program-detail-image"><Photo src="/richlife-community.jpeg" alt="People learning and planning together" /><span>RichLife Academy</span></div><div className="program-detail-copy"><span className="eyebrow font-mono">Area of focus</span><h2 className="font-serif">{program.title}</h2><p>{program.description}</p><p>{program.detail}</p><Link className="text-link" href="/contact">Ask about training <ArrowUpRight size={15} /></Link></div></article>)}</div></section>
-    <section className="inner-cta"><span className="eyebrow font-mono">A life with purpose</span><h2 className="font-serif">Keep learning. Keep working towards your goals.</h2><p>Contact RichLife Academy to learn more about its training programmes.</p><Link className="button button-primary" href="/contact">Get in touch <ArrowUpRight size={16} /></Link></section>
-  </div>
+  return (
+    <div className="secondary-page">
+      <section className="inner-page-heading">
+        <span className="eyebrow font-mono">Life Training Workshop</span>
+        <h1 className="font-serif">Find a new direction in life.</h1>
+        <p>Everyone faces problems and has questions. The Life Training Workshop helps you tackle those problems and find answers through self-awareness, goal setting, peace of mind, positive thinking, personal growth and joyful living.</p>
+      </section>
+
+      <section className="inner-section program-listing">
+        <div className="program-detail-grid">
+          {TOPICS.map((topic) => (
+            <article id={topic.title.toLowerCase().replace(/\s+/g, '-')} className="program-detail-card" key={topic.title}>
+              <div className="program-detail-image">
+                <Photo src="/richlife-community.jpeg" alt="People learning and planning together" />
+                <span>RichLife Academy</span>
+              </div>
+              <div className="program-detail-copy">
+                <span className="eyebrow font-mono">Workshop theme</span>
+                <h2 className="font-serif">{topic.title}</h2>
+                <p>{topic.description}</p>
+                <p>Whatever your field — work, family, education, business or service — confidence, enthusiasm, energy and a clear sense of direction matter.</p>
+                <Link className="text-link" href="/contact#forms">Ask about the workshop <ArrowUpRight size={15} /></Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="inner-section audience-band">
+        <div className="forms-intro">
+          <span className="eyebrow font-mono">For every walk of life</span>
+          <h2 className="font-serif">Built for people across life and work.</h2>
+        </div>
+        <ul className="audience-list">
+          {AUDIENCES.map((audience) => <li key={audience}>{audience}</li>)}
+        </ul>
+      </section>
+
+      <section className="inner-cta">
+        <span className="eyebrow font-mono">Our mission</span>
+        <h2 className="font-serif">Renewed hope and a clear path to success.</h2>
+        <p>Life training can help you see your life in a new light.</p>
+        <Link className="button button-primary" href="/contact">Get in touch <ArrowUpRight size={16} /></Link>
+      </section>
+    </div>
+  )
 }
 
 export function ContactPageContent() {
-  return <div className="secondary-page">
-    <section className="inner-hero contact-hero">
-      <div className="inner-hero-copy"><span className="eyebrow font-mono">Let&apos;s connect</span><h1 className="font-serif">Make room for change.</h1><p>Reach out to RichLife Academy to learn more about its training programmes and personal development focus.</p><a className="button button-primary" href="mailto:richlife.academy@gmail.com?subject=RichLife%20Academy%20enquiry">Email RichLife Academy <ArrowUpRight size={16} /></a></div>
-      <div className="inner-hero-image contact-image"><Photo src="/richlife-architecture.png" alt="Modern buildings reaching into the sky" /></div>
-    </section>
-    <section className="inner-section contact-details"><div><span className="eyebrow font-mono">Contact details</span><h2 className="font-serif">We&apos;d be glad to hear from you.</h2><p>Use the contact details from the RichLife Academy brochure.</p></div><div className="contact-methods"><a href="tel:+919321101030"><span>Phone</span><strong>+91 93211 01030</strong><ArrowUpRight size={17} /></a><a href="mailto:richlife.academy@gmail.com"><span>Email</span><strong>richlife.academy@gmail.com</strong><ArrowUpRight size={17} /></a><a href="https://www.richlifeacademy.co.in" target="_blank" rel="noreferrer"><span>Website</span><strong>www.richlifeacademy.co.in</strong><ArrowUpRight size={17} /></a><a href="https://maps.google.com/?q=Yashovardhan+Appartment,+Office+no.+03,+Gaondevi+Temple,+Panvel,+Navi+Mumbai+410206" target="_blank" rel="noreferrer"><span>Address</span><strong>Yashovardhan Appartment, Office no. 03, Gaondevi Temple, Panvel, Navi Mumbai 410206</strong><ArrowUpRight size={17} /></a></div></section>
-  </div>
+  const { t } = useLanguage()
+
+  return (
+    <div className="secondary-page">
+      <section className="inner-hero contact-hero">
+        <div className="inner-hero-copy">
+          <span className="eyebrow font-mono">{t.contactEyebrow}</span>
+          <h1 className="font-serif">{t.contactTitle}</h1>
+          <p>{t.contactBody}</p>
+          <div className="hero-actions">
+            <a className="button button-primary" href={`mailto:${EMAIL}?subject=RichLife%20Academy%20enquiry`}>
+              {t.contactEmailCta} <ArrowUpRight size={16} />
+            </a>
+            <Link className="button button-outline" href="#forms">{t.enquiryTab}</Link>
+          </div>
+        </div>
+        <div className="inner-hero-image contact-image">
+          <Photo src="/richlife-architecture.png" alt="Modern buildings reaching into the sky" />
+        </div>
+      </section>
+
+      <section className="inner-section contact-details">
+        <div>
+          <span className="eyebrow font-mono">{t.contactDetailsEyebrow}</span>
+          <h2 className="font-serif">{t.contactDetailsTitle}</h2>
+          <p>{t.contactDetailsBody}</p>
+        </div>
+        <div className="contact-methods">
+          {PHONES.map((phone, index) => (
+            <a key={phone.href} href={phone.href}>
+              <span>{t.phone}{PHONES.length > 1 ? ` ${index + 1}` : ''}</span>
+              <strong>+91 {phone.display}</strong>
+              <ArrowUpRight size={17} />
+            </a>
+          ))}
+          <a href={`mailto:${EMAIL}`}><span>{t.email}</span><strong>{EMAIL}</strong><ArrowUpRight size={17} /></a>
+          <a href={WEBSITE} target="_blank" rel="noreferrer"><span>{t.website}</span><strong>www.richlifeacademy.co.in</strong><ArrowUpRight size={17} /></a>
+          <a href={ADDRESS_MAP} target="_blank" rel="noreferrer"><span>{t.address}</span><strong>{ADDRESS}</strong><ArrowUpRight size={17} /></a>
+        </div>
+      </section>
+
+      <AcademyForms />
+      <DownloadsSection />
+    </div>
+  )
 }
