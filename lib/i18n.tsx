@@ -1,11 +1,35 @@
 'use client'
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useSyncExternalStore, type ReactNode } from 'react'
 import { PRIMARY_WHATSAPP } from '@/lib/contact'
 
 export type Locale = 'en' | 'hi' | 'mr'
 
 const WHATSAPP_NUMBER = PRIMARY_WHATSAPP
+const LOCALE_KEY = 'richlife-locale'
+const listeners = new Set<() => void>()
+
+function isLocale(value: string | null): value is Locale {
+  return value === 'en' || value === 'hi' || value === 'mr'
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener)
+  return () => listeners.delete(listener)
+}
+
+function getClientLocale(): Locale {
+  const saved = window.localStorage.getItem(LOCALE_KEY)
+  return isLocale(saved) ? saved : 'en'
+}
+
+function getServerLocale(): Locale {
+  return 'en'
+}
+
+function emitLocaleChange() {
+  listeners.forEach((listener) => listener())
+}
 
 const dictionaries = {
   en: {
@@ -25,26 +49,26 @@ const dictionaries = {
     connectEyebrow: 'Our mission',
     connectTitle: 'Find renewed hope and a clear path to success.',
     connectBody: 'Life training can help you see your life in a new light. Call RichLife Academy to join the workshop.',
-    connectCall: 'Call +91 86899 03132',
+    connectCall: 'Call +91 90111 96463',
     footerExplore: 'Explore',
     footerConnect: 'Connect',
     footerTagline: 'RichLife Academy Pvt. Ltd. A new direction in life. A fresh start towards success.',
     footerBack: 'Back to top ↑',
     contactEyebrow: "Let's connect",
     contactTitle: 'A fresh start towards success.',
-    contactBody: 'Reach out to RichLife Academy about the Life Training Workshop, admission, or enquiry forms.',
+    contactBody: 'Reach out to RichLife Academy about the Life Training Workshop or admission.',
     contactEmailCta: 'Email RichLife Academy',
     contactDetailsEyebrow: 'Contact details',
     contactDetailsTitle: "We'd be glad to hear from you.",
-    contactDetailsBody: 'Call any of the numbers below, or send an enquiry through WhatsApp or the forms.',
+    contactDetailsBody: 'Call any of the numbers below, or send a message through WhatsApp or the admission form.',
     phone: 'Phone',
     email: 'Email',
     website: 'Website',
     address: 'Address',
-    formsEyebrow: 'Apply or enquire',
-    formsTitle: 'Enquiry and admission forms',
+    formsEyebrow: 'Apply now',
+    formsTitle: 'Admission form',
     formsBody: 'Share your details and we will get back to you. You can also message us on WhatsApp.',
-    enquiryTab: 'Enquiry form',
+    enquiryTab: 'Admission form',
     admissionTab: 'Admission form',
     fieldName: 'Full name',
     fieldPhone: 'Phone number',
@@ -70,9 +94,9 @@ const dictionaries = {
     formSuccess: 'Opening your message…',
     downloadsEyebrow: 'Resources',
     downloadsTitle: 'Downloadable forms and brochures',
-    downloadsBody: 'Download printable enquiry and admission forms, or the RichLife Academy brochure.',
-    downloadEnquiry: 'Enquiry form',
-    downloadEnquiryDesc: 'Printable enquiry form for the Life Training Workshop.',
+    downloadsBody: 'Download the printable admission form or the RichLife Academy brochure.',
+    downloadEnquiry: 'Admission form',
+    downloadEnquiryDesc: 'Printable admission request form for joining the workshop.',
     downloadAdmission: 'Admission form',
     downloadAdmissionDesc: 'Printable admission request form for joining the workshop.',
     downloadBrochure: 'Academy brochure',
@@ -98,26 +122,26 @@ const dictionaries = {
     connectEyebrow: 'हमारा मिशन',
     connectTitle: 'नयी आशा और सफलता का स्पष्ट मार्ग पाएँ।',
     connectBody: 'लाइफ ट्रेनिंग आपके जीवन को नई दृष्टि से देखने में मदद कर सकती है। वर्कशॉप के लिए कॉल करें।',
-    connectCall: 'कॉल +91 86899 03132',
+    connectCall: 'कॉल +91 90111 96463',
     footerExplore: 'खोजें',
     footerConnect: 'जुड़ें',
     footerTagline: 'RichLife Academy Pvt. Ltd. जीवन की नई दिशा। सफलता की ओर एक नई शुरुआत।',
     footerBack: 'ऊपर जाएँ ↑',
     contactEyebrow: 'आइए जुड़ें',
     contactTitle: 'सफलता की ओर एक नई शुरुआत।',
-    contactBody: 'लाइफ ट्रेनिंग वर्कशॉप, प्रवेश या पूछताछ के लिए RichLife Academy से संपर्क करें।',
+    contactBody: 'लाइफ ट्रेनिंग वर्कशॉप या प्रवेश के लिए RichLife Academy से संपर्क करें।',
     contactEmailCta: 'ईमेल भेजें',
     contactDetailsEyebrow: 'संपर्क विवरण',
     contactDetailsTitle: 'हम आपसे सुनकर खुश होंगे।',
-    contactDetailsBody: 'नीचे दिए नंबरों पर कॉल करें, या WhatsApp या फ़ॉर्म से पूछताछ भेजें।',
+    contactDetailsBody: 'नीचे दिए नंबरों पर कॉल करें, या WhatsApp या प्रवेश फ़ॉर्म से संदेश भेजें।',
     phone: 'फ़ोन',
     email: 'ईमेल',
     website: 'वेबसाइट',
     address: 'पता',
-    formsEyebrow: 'आवेदन या पूछताछ',
-    formsTitle: 'पूछताछ और प्रवेश फ़ॉर्म',
+    formsEyebrow: 'अभी आवेदन करें',
+    formsTitle: 'प्रवेश फ़ॉर्म',
     formsBody: 'अपनी जानकारी साझा करें। आप WhatsApp पर भी संदेश भेज सकते हैं।',
-    enquiryTab: 'पूछताछ फ़ॉर्म',
+    enquiryTab: 'प्रवेश फ़ॉर्म',
     admissionTab: 'प्रवेश फ़ॉर्म',
     fieldName: 'पूरा नाम',
     fieldPhone: 'फ़ोन नंबर',
@@ -143,9 +167,9 @@ const dictionaries = {
     formSuccess: 'आपका संदेश खोला जा रहा है…',
     downloadsEyebrow: 'संसाधन',
     downloadsTitle: 'डाउनलोड योग्य फ़ॉर्म और ब्रोशर',
-    downloadsBody: 'प्रिंट करने योग्य पूछताछ व प्रवेश फ़ॉर्म, या अकादमी ब्रोशर डाउनलोड करें।',
-    downloadEnquiry: 'पूछताछ फ़ॉर्म',
-    downloadEnquiryDesc: 'लाइफ ट्रेनिंग वर्कशॉप के लिए प्रिंटेबल पूछताछ फ़ॉर्म।',
+    downloadsBody: 'प्रिंट करने योग्य प्रवेश फ़ॉर्म या अकादमी ब्रोशर डाउनलोड करें।',
+    downloadEnquiry: 'प्रवेश फ़ॉर्म',
+    downloadEnquiryDesc: 'वर्कशॉप में शामिल होने के लिए प्रिंटेबल प्रवेश फ़ॉर्म।',
     downloadAdmission: 'प्रवेश फ़ॉर्म',
     downloadAdmissionDesc: 'वर्कशॉप में शामिल होने के लिए प्रिंटेबल प्रवेश फ़ॉर्म।',
     downloadBrochure: 'अकादमी ब्रोशर',
@@ -171,26 +195,26 @@ const dictionaries = {
     connectEyebrow: 'आमचे मिशन',
     connectTitle: 'नवी आशा आणि यशाचा स्पष्ट मार्ग शोधा.',
     connectBody: 'लाईफ ट्रेनिंग तुमचे जीवन नवीन दृष्टीने पाहण्यास मदत करू शकते. वर्कशॉपसाठी कॉल करा.',
-    connectCall: 'कॉल +91 86899 03132',
+    connectCall: 'कॉल +91 90111 96463',
     footerExplore: 'एक्सप्लोर',
     footerConnect: 'कनेक्ट',
     footerTagline: 'RichLife Academy Pvt. Ltd. जीवनाची नवी दिशा. यशाकडे एक नवी सुरवात.',
     footerBack: 'वर जा ↑',
     contactEyebrow: 'चला जोडूया',
     contactTitle: 'यशाकडे एक नवी सुरवात.',
-    contactBody: 'लाईफ ट्रेनिंग वर्कशॉप, प्रवेश किंवा चौकशीसाठी RichLife Academy शी संपर्क साधा.',
+    contactBody: 'लाईफ ट्रेनिंग वर्कशॉप किंवा प्रवेशासाठी RichLife Academy शी संपर्क साधा.',
     contactEmailCta: 'ईमेल पाठवा',
     contactDetailsEyebrow: 'संपर्क तपशील',
     contactDetailsTitle: 'आम्हाला तुमच्याकडून ऐकायला आवडेल.',
-    contactDetailsBody: 'खालील क्रमांकांवर कॉल करा, किंवा WhatsApp किंवा फॉर्मने चौकशी पाठवा.',
+    contactDetailsBody: 'खालील क्रमांकांवर कॉल करा, किंवा WhatsApp किंवा प्रवेश फॉर्मने संदेश पाठवा.',
     phone: 'फोन',
     email: 'ईमेल',
     website: 'वेबसाइट',
     address: 'पत्ता',
-    formsEyebrow: 'अर्ज किंवा चौकशी',
-    formsTitle: 'चौकशी आणि प्रवेश फॉर्म',
+    formsEyebrow: 'आता अर्ज करा',
+    formsTitle: 'प्रवेश फॉर्म',
     formsBody: 'तुमची माहिती शेअर करा. तुम्ही WhatsApp वरही संदेश पाठवू शकता.',
-    enquiryTab: 'चौकशी फॉर्म',
+    enquiryTab: 'प्रवेश फॉर्म',
     admissionTab: 'प्रवेश फॉर्म',
     fieldName: 'पूर्ण नाव',
     fieldPhone: 'फोन नंबर',
@@ -216,9 +240,9 @@ const dictionaries = {
     formSuccess: 'तुमचा संदेश उघडत आहे…',
     downloadsEyebrow: 'संसाधने',
     downloadsTitle: 'डाउनलोड करण्यायोग्य फॉर्म आणि ब्रोशर',
-    downloadsBody: 'प्रिंट करण्यायोग्य चौकशी व प्रवेश फॉर्म किंवा अकादमी ब्रोशर डाउनलोड करा.',
-    downloadEnquiry: 'चौकशी फॉर्म',
-    downloadEnquiryDesc: 'लाईफ ट्रेनिंग वर्कशॉपसाठी प्रिंटेबल चौकशी फॉर्म.',
+    downloadsBody: 'प्रिंट करण्यायोग्य प्रवेश फॉर्म किंवा अकादमी ब्रोशर डाउनलोड करा.',
+    downloadEnquiry: 'प्रवेश फॉर्म',
+    downloadEnquiryDesc: 'वर्कशॉपमध्ये सामील होण्यासाठी प्रिंटेबल प्रवेश फॉर्म.',
     downloadAdmission: 'प्रवेश फॉर्म',
     downloadAdmissionDesc: 'वर्कशॉपमध्ये सामील होण्यासाठी प्रिंटेबल प्रवेश फॉर्म.',
     downloadBrochure: 'अकादमी ब्रोशर',
@@ -241,20 +265,15 @@ type LanguageContextValue = {
 const LanguageContext = createContext<LanguageContextValue | null>(null)
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>('en')
+  const locale = useSyncExternalStore(subscribe, getClientLocale, getServerLocale)
 
   useEffect(() => {
-    const saved = window.localStorage.getItem('richlife-locale') as Locale | null
-    if (saved && dictionaries[saved]) setLocaleState(saved)
-  }, [])
-
-  useEffect(() => {
-    document.documentElement.lang = locale === 'en' ? 'en' : locale
+    document.documentElement.lang = locale
   }, [locale])
 
   const setLocale = (next: Locale) => {
-    setLocaleState(next)
-    window.localStorage.setItem('richlife-locale', next)
+    window.localStorage.setItem(LOCALE_KEY, next)
+    emitLocaleChange()
   }
 
   const t = dictionaries[locale]

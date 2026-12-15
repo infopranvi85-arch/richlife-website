@@ -88,7 +88,7 @@ function Hero() {
         <Photo src={assets.kumar} alt="Kumar Metange, founder of RichLife Academy" className="hero-portrait" priority />
         <div className="hero-caption">
           <span>Kumar Metange</span>
-          <small>Founder and Director · Motivational Speaker and Life Coach</small>
+          <small suppressHydrationWarning>Founder and Director · Motivational Speaker and Life Coach</small>
         </div>
       </div>
     </section>
@@ -243,7 +243,7 @@ function Connect() {
       </div>
       <div className="connect-actions">
         <a className="button button-light" href={PHONES[0].href}>{t.connectCall} <ArrowUpRight size={16} /></a>
-        <Link className="button button-outline connect-form-link" href="/contact#forms">{t.enquiryTab}</Link>
+        <Link className="button button-outline connect-form-link" href="/contact#forms">{t.admissionTab}</Link>
         <div className="connect-phones">
           {PHONES.map((phone) => (
             <a key={phone.href} href={phone.href}>+91 {phone.display}</a>
@@ -273,7 +273,7 @@ export function SiteFooter() {
           <Link href="/program">{t.navPrograms}</Link>
           <Link href="/blog">{t.navJournal}</Link>
           <Link href="/contact">{t.navContact}</Link>
-          <Link href="/contact#forms">{t.enquiryTab}</Link>
+          <Link href="/contact#forms">{t.admissionTab}</Link>
           <Link href="/contact#downloads">{t.downloadsTitle}</Link>
         </div>
         <div className="footer-column footer-contact">

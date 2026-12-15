@@ -1,12 +1,12 @@
 export const PHONES = [
+  { display: '90111 96463', href: 'tel:+919011196463', e164: '919011196463' },
   { display: '86899 03132', href: 'tel:+918689903132', e164: '918689903132' },
   { display: '93708 18814', href: 'tel:+919370818814', e164: '919370818814' },
-  { display: '90111 96463', href: 'tel:+919011196463', e164: '919011196463' },
 ] as const
 
-export const PRIMARY_WHATSAPP = PHONES[0].e164
+export const PRIMARY_WHATSAPP = '919011196463'
 
-export const EMAIL = 'richlife.academy@gmail.com'
+export const EMAIL = 'richlifeacademy.official@gmail.com'
 export const WEBSITE = 'https://www.richlifeacademy.co.in'
 export const ADDRESS = 'Yashovardhan Appartment, Office no. 03, Gaondevi Temple, Panvel, Navi Mumbai 410206'
 export const ADDRESS_MAP = 'https://maps.google.com/?q=Yashovardhan+Appartment,+Office+no.+03,+Gaondevi+Temple,+Panvel,+Navi+Mumbai+410206'

@@ -132,7 +132,7 @@ export function ContactPageContent() {
             <a className="button button-primary" href={`mailto:${EMAIL}?subject=RichLife%20Academy%20enquiry`}>
               {t.contactEmailCta} <ArrowUpRight size={16} />
             </a>
-            <Link className="button button-outline" href="#forms">{t.enquiryTab}</Link>
+            <Link className="button button-outline" href="#forms">{t.admissionTab}</Link>
           </div>
         </div>
         <div className="inner-hero-image contact-image">
