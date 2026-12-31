@@ -8,6 +8,7 @@ import { ADDRESS, AUDIENCES, EMAIL, PHONES, TOPICS, WEBSITE } from '@/lib/contac
 import { locales, useLanguage } from '@/lib/i18n'
 
 const assets = {
+  heroKumar: '/richlife-kumar.png',
   kumar: '/WhatsApp Image 2026-12-25 at 4.11.39 PM.jpeg',
   brushad: '/richlife-brushad.png',
   community: '/richlife-community.jpeg',
@@ -87,7 +88,7 @@ function Hero() {
         <p className="hero-note">{t.heroNote}</p>
       </div>
       <div className="hero-visual">
-        <Photo src={assets.kumar} alt="Kumar Metange, founder of RichLife Academy" className="hero-portrait" priority />
+        <Photo src={assets.heroKumar} alt="Kumar Metange, founder of RichLife Academy" className="hero-portrait" priority />
         <div className="hero-caption">
           <span>Kumar Metange</span>
           <small suppressHydrationWarning>Founder and Director · Motivational Speaker and Life Coach</small>
