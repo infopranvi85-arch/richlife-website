@@ -10,7 +10,7 @@ import { locales, useLanguage } from '@/lib/i18n'
 const assets = {
   heroKumar: '/richlife-kumar.png',
   kumar: '/WhatsApp Image 2026-12-25 at 4.11.39 PM.jpeg',
-  brushad: '/richlife-brushad.png',
+  brushad: '/WhatsApp Image 2026-12-31 at 1.21.14 PM.jpeg',
   community: '/richlife-community.jpeg',
 }
 

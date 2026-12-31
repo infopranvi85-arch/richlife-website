@@ -56,7 +56,7 @@ export function AboutPageContent() {
           <p>His varied experience has helped him develop communication, leadership, teamwork, and interpersonal skills.</p>
           <blockquote>“Great Money Comes With Great Responsibilities.”</blockquote>
         </div>
-        <div className="profile-card-image"><Photo src="/richlife-brushad.png" alt="Brushad Metange, CEO of RichLife Academy" /></div>
+        <div className="profile-card-image"><Photo src="/WhatsApp Image 2026-12-31 at 1.21.14 PM.jpeg" alt="Brushad Metange, CEO of RichLife Academy" /></div>
       </section>
 
       <section className="inner-cta">

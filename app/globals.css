@@ -115,7 +115,7 @@ h1, h2, h3 { font-family: var(--font-manrope), var(--font-devanagari), Arial, sa
 .trainer-image { position: relative; min-height: 330px; overflow: hidden; background: var(--primary); }
 .trainer-kumar .trainer-image img { object-fit: cover; object-position: center bottom; }
 .trainer-brushad .trainer-image { background: var(--muted); }
-.trainer-brushad .trainer-image img { object-fit: cover; object-position: center 42%; }
+.trainer-brushad .trainer-image img { object-fit: cover; object-position: center 20%; }
 .trainer-copy { align-self: center; padding: 25px; }
 .trainer-copy h3 { margin: 0 0 12px; font-size: 25px; line-height: 1.12; font-weight: 800; }
 .trainer-copy p { color: var(--muted-foreground); font-size: 13px; line-height: 1.7; }
@@ -173,6 +173,7 @@ h1, h2, h3 { font-family: var(--font-manrope), var(--font-devanagari), Arial, sa
 .profile-card-image { position: relative; min-height: 430px; overflow: hidden; background: var(--primary); }
 .profile-card-image img { object-fit: cover; object-position: center 42%; }
 .ceo-section .profile-card-image { background: var(--muted); }
+.ceo-section .profile-card-image img { object-position: center 20%; }
 .profile-copy p { color: var(--muted-foreground); line-height: 1.75; }
 .profile-copy blockquote { margin: 24px 0 0; padding-left: 18px; border-left: 3px solid var(--primary); font-size: 18px; font-weight: 800; }
 .inner-cta { padding: 78px 24px; background: var(--muted); text-align: center; }
