@@ -8,7 +8,7 @@ import { ADDRESS, AUDIENCES, EMAIL, PHONES, TOPICS, WEBSITE } from '@/lib/contac
 import { locales, useLanguage } from '@/lib/i18n'
 
 const assets = {
-  kumar: '/richlife-kumar.png',
+  kumar: '/WhatsApp Image 2026-12-25 at 4.11.39 PM.jpeg',
   brushad: '/richlife-brushad.png',
   community: '/richlife-community.jpeg',
 }
@@ -44,7 +44,9 @@ export function SiteHeader() {
     [t.navHome, '/'],
     [t.navAbout, '/about'],
     [t.navPrograms, '/program'],
+    [t.navBooks, '/books'],
     [t.navJournal, '/blog'],
+    [t.navFaq, '/faq'],
     [t.navContact, '/contact'],
   ]
 
@@ -271,7 +273,9 @@ export function SiteFooter() {
           <h3 className="font-serif">{t.footerExplore}</h3>
           <Link href="/about">{t.navAbout}</Link>
           <Link href="/program">{t.navPrograms}</Link>
+          <Link href="/books">{t.navBooks}</Link>
           <Link href="/blog">{t.navJournal}</Link>
+          <Link href="/faq">{t.navFaq}</Link>
           <Link href="/contact">{t.navContact}</Link>
           <Link href="/contact#forms">{t.admissionTab}</Link>
           <Link href="/contact#downloads">{t.downloadsTitle}</Link>
